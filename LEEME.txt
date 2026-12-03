@@ -1,0 +1,42 @@
+LOS CASEROS DE BELÉN — Proyecto web
+
+ARCHIVOS
+- index.html: estructura y contenido de la página.
+- style.css: diseño, colores y adaptación a celulares.
+- script.js: enlaces de WhatsApp, reserva por producto y menú móvil.
+
+CÓMO ABRIR
+1. Abrí la carpeta los-caseros-de-belen en Visual Studio Code.
+2. Abrí index.html en el navegador (o usá la extensión Live Server).
+
+DATOS YA CARGADOS
+- Nombre: Los Caseros de Belén.
+- Dirección: General Roca 390, Belén, Catamarca.
+- WhatsApp: +54 9 3835 40-2279 (el mismo del proyecto Nucis).
+- Atención: de 9:00 a 13:00 y de 17:00 a 21:00 hs.
+- Pedidos: se reciben por WhatsApp durante todo el día y se preparan con reserva previa.
+
+CAMBIAR EL WHATSAPP
+Editá WHATSAPP_NUMBER en script.js. Escribí el número con código de país,
+solo números (por ejemplo: 5493835402279).
+
+PRECIOS
+Los precios del menú son ORIENTATIVOS y están aclarados en la página:
+- Budín casero: $4.500
+- Alfajores de maicena (docena): $6.000
+- Torta casera: $12.000
+- Caja surtida: $9.500
+Para cambiarlos, editá el texto de <span class="price"> y el atributo
+data-price del botón correspondiente en index.html.
+
+FOTOGRAFÍAS
+Las imágenes se cargan desde Unsplash y requieren conexión a internet.
+Si querés usar fotos propias, reemplazá las URLs en style.css
+(.hero-image, .photo-budin, .photo-maicena, .photo-torta, .photo-box,
+.quality-image).
+
+ANTES DE PUBLICAR
+- Confirmá los precios reales y actualizalos en index.html.
+- Confirmá el número de WhatsApp.
+- Reemplazá las fotos de ejemplo por fotos de tus productos.
+- Si el local tiene días de cierre, agregalos en el bloque "Horarios".
