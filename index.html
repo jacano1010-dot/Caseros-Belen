@@ -3,218 +3,327 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Los Caseros de Belén: budines, alfajores de maicena y productos caseros en Belén, Catamarca. Hacé tu pedido por WhatsApp.">
+  <title>Los Caseros de Belén | Productos caseros y pedidos online</title>
+  <meta name="description" content="Budines, tortas, alfajores y productos caseros en Belén, Catamarca. Armá tu pedido online, guardalo y confirmalo por WhatsApp. Retiro en el local y envíos a coordinar.">
   <meta name="theme-color" content="#2d2821">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://los-caseros-de-belen.vercel.app/">
+
+  <!-- Open Graph / redes -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Los Caseros de Belén">
+  <meta property="og:title" content="Los Caseros de Belén | Productos caseros y pedidos online">
+  <meta property="og:description" content="Budines, tortas, alfajores y productos caseros en Belén, Catamarca. Pedidos con reserva y confirmación por WhatsApp.">
+  <meta property="og:url" content="https://los-caseros-de-belen.vercel.app/">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:locale" content="es_AR">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%232d2821'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23d2bd98'%3EC%3C/text%3E%3C/svg%3E">
-  <title>Los Caseros de Belén | Productos caseros con reserva por WhatsApp</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/base.css?v=20261203">
+  <link rel="stylesheet" href="/assets/css/store.css?v=20261203">
 </head>
 <body>
-  <div class="announcement">PRODUCTOS CASEROS EN BELÉN · PEDIDOS CON RESERVA POR WHATSAPP</div>
+  <div class="announcement" id="announcement">PRODUCTOS CASEROS EN BELÉN · PEDIDOS CON RESERVA POR WHATSAPP</div>
+
+  <div class="demo-banner" id="demoBanner" role="status">
+    <strong>Modo demostración:</strong> el catálogo es de ejemplo y los pedidos no se guardan en la nube hasta conectar Supabase.
+  </div>
 
   <header class="site-header">
-    <a class="brand" href="#inicio" aria-label="Los Caseros de Belén, ir al inicio">
+    <a class="brand" href="/" aria-label="Los Caseros de Belén, ir al inicio">
       <span class="brand-mark">C</span>
       <span class="brand-name">Los Caseros<span>de Belén</span></span>
     </a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
-      <span></span><span></span><span></span>
-    </button>
-
-    <nav class="main-nav" id="mainNav">
-      <a href="#inicio">Inicio</a>
-      <a href="#menu">Menú</a>
-      <a href="#horarios">Horarios</a>
+    <nav class="store-nav" id="storeNav" aria-label="Navegación principal">
+      <a href="#tienda">Tienda</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#como-comprar">Cómo comprar</a>
+      <a href="#reservas">Reservas</a>
+      <a href="#preguntas">Preguntas</a>
       <a href="#contacto">Contacto</a>
-      <a class="nav-cta" id="navWhatsapp" href="#" target="_blank" rel="noopener">Reservar pedido <span>↗</span></a>
     </nav>
+
+    <div class="header-actions">
+      <button class="cart-trigger" id="cartTrigger" type="button" aria-label="Abrir carrito de compras" aria-controls="cartDrawer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 7h12l-1.2 12H7.2L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-label">Carrito</span>
+        <span class="cart-count" id="cartCount" data-empty="true">0</span>
+      </button>
+      <a class="nav-cta" id="headerWhatsapp" href="#" target="_blank" rel="noopener">WhatsApp <span>↗</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="storeNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </header>
 
   <main>
+    <!-- HERO -->
     <section class="hero" id="inicio">
       <div class="hero-copy">
         <p class="eyebrow"><span></span> HECHO EN CASA, CON CARIÑO</p>
-        <h1>Sabores caseros,<br><em>listos para reservar.</em></h1>
-        <p class="hero-text">Budines, alfajores de maicena y otras delicias hechas en el momento. Hacé tu pedido por WhatsApp, reservá con anticipación y retiralo en nuestro local de Belén.</p>
+        <h1>Sabores caseros,<br><em>listos para pedir.</em></h1>
+        <p class="hero-text">Budines, tortas, alfajores y otras delicias hechas en el momento. Armá tu pedido en la tienda, guardalo en el sistema y confirmalo por WhatsApp para coordinar el retiro o el envío.</p>
         <div class="hero-actions">
-          <a class="button button-dark" id="heroWhatsapp" href="#" target="_blank" rel="noopener">Reservar por WhatsApp <span>↗</span></a>
-          <a class="text-link" href="#menu">Ver menú y precios</a>
+          <a class="button button-dark" href="#tienda">Ver la tienda <span>→</span></a>
+          <a class="text-link" href="#reservas">Pedir algo personalizado</a>
         </div>
         <div class="hero-note">
           <span class="note-line"></span>
-          <span>General Roca 390, Belén, Catamarca · Atención 9 a 13 y 17 a 21 hs</span>
+          <span id="heroAddress">General Roca 390, Belén, Catamarca · Atención 9 a 13 y 17 a 21 hs</span>
         </div>
       </div>
       <div class="hero-visual">
         <div class="hero-image" role="img" aria-label="Budines y productos caseros sobre una mesa"></div>
         <div class="image-caption"><span>LOS CASEROS / HECHO EN CASA</span><span>01 — 04</span></div>
         <div class="round-stamp"><span>PEDIDOS<br>CON<br>RESERVA</span><b>✳</b></div>
+        <div class="hero-mini">
+          <strong id="heroHours">9 a 13 · 17 a 21</strong>
+          <span>Pedidos con reserva previa</span>
+        </div>
       </div>
     </section>
 
-    <section class="intro-strip" aria-label="Resumen">
-      <p>INGREDIENTES SIMPLES.</p>
-      <p class="intro-emphasis">Sabor casero de verdad.</p>
-      <p>ENCARGÁ Y RETIRÁ.</p>
-    </section>
+    <div class="trust-strip" aria-label="Resumen del servicio">
+      <p>INGREDIENTES SIMPLES</p>
+      <p class="trust-emphasis">Sabor casero de verdad.</p>
+      <p>ENCARGÁ Y RETIRÁ</p>
+    </div>
 
-    <section class="products section-pad" id="menu">
+    <!-- TIENDA -->
+    <section class="shop section-pad" id="tienda">
       <div class="section-heading">
         <div>
-          <p class="eyebrow"><span></span> NUESTRO MENÚ</p>
+          <p class="eyebrow"><span></span> NUESTRO CATÁLOGO</p>
           <h2>Elegí tu <em>antojo casero.</em></h2>
         </div>
-        <p class="section-description">Precios orientativos para que puedas planificar tu pedido. Confirmá disponibilidad y precio final por WhatsApp al reservar.</p>
+        <p class="section-description" id="shopDescription">Productos disponibles para pedir online. Agregalos al carrito, elegí tamaño y variedad, y confirmá por WhatsApp.</p>
       </div>
 
-      <div class="product-grid">
-        <article class="product-card">
-          <div class="product-photo photo-budin">
-            <span class="product-number">01</span>
-            <span class="product-tag">Más pedido</span>
-          </div>
-          <div class="product-info">
-            <div>
-              <p class="product-kind">PRODUCTO CASERO</p>
-              <h3>Budín casero</h3>
-            </div>
-            <p class="product-description">Esponjoso y recién hecho. Consultá sabores disponibles: limón, vainilla, marmolado o naranja.</p>
-            <div class="product-bottom">
-              <span class="price">$4.500 <small>orientativo</small></span>
-              <button class="order-button" data-product="Budín casero" data-price="$4.500 (orientativo)">Reservar <span>↗</span></button>
-            </div>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <div class="product-photo photo-maicena">
-            <span class="product-number">02</span>
-          </div>
-          <div class="product-info">
-            <div>
-              <p class="product-kind">PRODUCTO CASERO</p>
-              <h3>Alfajores de maicena</h3>
-            </div>
-            <p class="product-description">Suaves, rellenos con dulce de leche y con coco en los bordes. Ideales para la merienda.</p>
-            <div class="product-bottom">
-              <span class="price">$6.000 <small>docena</small></span>
-              <button class="order-button" data-product="Alfajores de maicena (docena)" data-price="$6.000 (orientativo)">Reservar <span>↗</span></button>
-            </div>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <div class="product-photo photo-torta">
-            <span class="product-number">03</span>
-          </div>
-          <div class="product-info">
-            <div>
-              <p class="product-kind">PRODUCTO CASERO</p>
-              <h3>Torta casera</h3>
-            </div>
-            <p class="product-description">Para compartir en familia o en una reunión. Consultá tamaños y sabores disponibles.</p>
-            <div class="product-bottom">
-              <span class="price">$12.000 <small>orientativo</small></span>
-              <button class="order-button" data-product="Torta casera" data-price="$12.000 (orientativo)">Reservar <span>↗</span></button>
-            </div>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <div class="product-photo photo-box">
-            <span class="product-number">04</span>
-            <span class="product-tag">Para regalar</span>
-          </div>
-          <div class="product-info">
-            <div>
-              <p class="product-kind">PRODUCTO CASERO</p>
-              <h3>Caja surtida</h3>
-            </div>
-            <p class="product-description">Una selección de productos caseros armada a pedido. Perfecta para llevar o regalar.</p>
-            <div class="product-bottom">
-              <span class="price">$9.500 <small>orientativo</small></span>
-              <button class="order-button" data-product="Caja surtida" data-price="$9.500 (orientativo)">Reservar <span>↗</span></button>
-            </div>
-          </div>
-        </article>
+      <div class="shop-toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="productSearch" type="search" placeholder="Buscar budín, torta, alfajores…" aria-label="Buscar productos">
+        </div>
+        <div class="toolbar-spacer"></div>
+        <select class="sort-select" id="productSort" aria-label="Ordenar productos">
+          <option value="featured">Destacados primero</option>
+          <option value="price-asc">Menor precio</option>
+          <option value="price-desc">Mayor precio</option>
+          <option value="name">Nombre A–Z</option>
+        </select>
       </div>
 
-      <p class="catalog-note">¿Querés otro producto casero o una cantidad especial? <a class="whatsapp-inline" href="#" id="customOrderLink">Escribinos por WhatsApp.</a></p>
-      <p class="price-disclaimer">* Los precios son orientativos y pueden variar según ingredientes, tamaño y disponibilidad. El precio final se confirma al momento de la reserva.</p>
+      <div class="category-chips" id="categoryChips" role="group" aria-label="Filtrar por categoría"></div>
+
+      <div class="product-grid" id="productGrid" aria-live="polite">
+        <div class="skeleton" style="height: 330px;"></div>
+        <div class="skeleton" style="height: 330px;"></div>
+        <div class="skeleton" style="height: 330px;"></div>
+        <div class="skeleton" style="height: 330px;"></div>
+      </div>
+
+      <div class="empty-state" id="shopEmpty" hidden>
+        <h3>No encontramos productos</h3>
+        <p>Probá con otra búsqueda o categoría. También podés escribirnos por WhatsApp para consultar por un pedido especial.</p>
+      </div>
+
+      <p class="catalog-note">¿Querés otro producto casero o una cantidad especial? <a class="whatsapp-inline" id="customOrderLink" href="#" target="_blank" rel="noopener">Escribinos por WhatsApp.</a></p>
+      <p class="price-disclaimer" id="priceDisclaimer">* Los precios publicados son orientativos y pueden variar según ingredientes, tamaño y disponibilidad. El precio final se confirma al momento de la reserva.</p>
     </section>
 
-    <section class="quality" id="horarios">
-      <div class="quality-image" role="img" aria-label="Ingredientes caseros en una cocina"></div>
-      <div class="quality-copy">
-        <p class="eyebrow light"><span></span> HORARIOS Y PEDIDOS</p>
-        <h2>Casero, fresco<br><em>y a tu tiempo.</em></h2>
-        <p>Preparamos pedidos con reserva para que recibas productos frescos, hechos en el momento. Podés escribirnos durante el día y coordinamos tu retiro en los horarios de atención.</p>
-
-        <div class="quality-points">
-          <div>
-            <span>01</span>
-            <p><b>Atención al público</b><small>Lunes a domingo, de 9:00 a 13:00 y de 17:00 a 21:00 hs.</small></p>
-          </div>
-          <div>
-            <span>02</span>
-            <p><b>Pedidos por WhatsApp</b><small>Recibimos consultas y reservas todo el día según necesidad.</small></p>
-          </div>
-          <div>
-            <span>03</span>
-            <p><b>Hecho en el momento</b><small>Los pedidos se preparan con reserva previa para asegurar frescura.</small></p>
-          </div>
+    <!-- NOSOTROS -->
+    <section class="about-section section-pad" id="nosotros">
+      <div class="about-grid">
+        <div class="about-image" role="img" aria-label="Elaboración casera en la cocina"></div>
+        <div class="about-copy">
+          <p class="eyebrow"><span></span> QUIÉNES SOMOS</p>
+          <h2>Lo casero se nota<br><em>en cada detalle.</em></h2>
+          <p id="aboutText">Los Caseros de Belén es un emprendimiento de productos caseros en Belén, Catamarca. Trabajamos con pedidos con reserva previa para preparar cada producto fresco y coordinar la entrega en los horarios de atención.</p>
+          <p id="aboutHistory" hidden></p>
+          <p id="aboutElaboration" hidden></p>
+          <ul class="about-points">
+            <li><b>01</b><span>Elaboración casera y pedidos con reserva previa.</span></li>
+            <li><b>02</b><span>Retiro en General Roca 390, Belén, Catamarca.</span></li>
+            <li><b>03</b><span>Confirmación y coordinación directa por WhatsApp.</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="how section-pad">
-      <p class="eyebrow"><span></span> CÓMO RESERVAR</p>
-      <h2>Pedí fácil por <em>WhatsApp.</em></h2>
-      <div class="steps">
+    <!-- CÓMO COMPRAR -->
+    <section class="section-pad" id="como-comprar">
+      <div class="section-heading">
         <div>
+          <p class="eyebrow"><span></span> CÓMO COMPRAR</p>
+          <h2>Pedí fácil, <em>en tres pasos.</em></h2>
+        </div>
+        <p class="section-description">El pedido queda registrado antes de abrir WhatsApp, así no se pierde aunque no llegues a enviar el mensaje.</p>
+      </div>
+      <div class="steps">
+        <div class="step" data-reveal>
           <span>01</span>
           <h3>Elegí</h3>
-          <p>Mirá el menú y elegí el producto casero que querés.</p>
+          <p>Recorré el catálogo, elegí tamaño, variedad y cantidad. Podés sumar observaciones por producto.</p>
         </div>
-        <div>
+        <div class="step" data-reveal>
           <span>02</span>
-          <h3>Reservá</h3>
-          <p>Escribinos por WhatsApp con tu pedido, cantidad y horario.</p>
+          <h3>Confirmá</h3>
+          <p>Completá tus datos, la modalidad de entrega y la fecha. Guardamos el pedido en el sistema y abrimos WhatsApp.</p>
         </div>
-        <div>
+        <div class="step" data-reveal>
           <span>03</span>
-          <h3>Retirá</h3>
-          <p>Lo preparamos en el momento y lo retirás en General Roca 390.</p>
+          <h3>Recibí</h3>
+          <p>Coordinamos el pago y la entrega por WhatsApp. Retirás en el local o acordamos el envío según la zona.</p>
         </div>
       </div>
     </section>
 
+    <!-- RESERVAS -->
+    <section class="reservation-section section-pad" id="reservas">
+      <div class="reservation-grid">
+        <div class="reservation-info">
+          <p class="eyebrow light"><span></span> PEDIDOS PERSONALIZADOS</p>
+          <h2>Tortas y eventos<br><em>a tu medida.</em></h2>
+          <p>Contanos qué necesitás para cumpleaños, reuniones o fechas especiales. Completá la solicitud y la guardamos para que podamos revisarla y responderte con una propuesta.</p>
+          <ul class="reservation-list">
+            <li><span>01</span><p><b>Contanos la idea:</b> producto, fecha, cantidad de personas, tamaño, sabor y decoración.</p></li>
+            <li><span>02</span><p><b>Revisamos la solicitud:</b> confirmamos disponibilidad y presupuesto estimado por WhatsApp.</p></li>
+            <li><span>03</span><p><b>Coordinamos la seña:</b> si corresponde, se acuerda el monto y la forma de pago. La web no cobra automáticamente.</p></li>
+          </ul>
+        </div>
+
+        <form class="reservation-card" id="reservationForm" novalidate>
+          <h3>Solicitar una reserva</h3>
+          <p>Los campos con * son obligatorios. La solicitud queda guardada antes de abrir WhatsApp.</p>
+          <div class="form-grid">
+            <label class="field">
+              <span>Nombre y apellido *</span>
+              <input name="customer_name" required autocomplete="name" placeholder="Ej: Ana Pérez">
+            </label>
+            <label class="field">
+              <span>Teléfono *</span>
+              <input name="phone" required autocomplete="tel" inputmode="tel" placeholder="Ej: 3835 40 2279">
+            </label>
+            <label class="field field--full">
+              <span>Producto o tipo de pedido *</span>
+              <input name="product_requested" required placeholder="Ej: Torta de cumpleaños, mesa dulce…">
+            </label>
+            <label class="field">
+              <span>Fecha del evento</span>
+              <input name="event_date" type="date">
+            </label>
+            <label class="field">
+              <span>Cantidad de personas</span>
+              <input name="people_count" type="number" min="1" step="1" placeholder="Ej: 20">
+            </label>
+            <label class="field">
+              <span>Tamaño</span>
+              <input name="size" placeholder="Ej: 24 porciones">
+            </label>
+            <label class="field">
+              <span>Sabor</span>
+              <input name="flavor" placeholder="Ej: chocolate y dulce de leche">
+            </label>
+            <label class="field field--full">
+              <span>Decoración</span>
+              <input name="decoration" placeholder="Colores, temática, dedicatoria…">
+            </label>
+            <label class="field field--full">
+              <span>Descripción del pedido</span>
+              <textarea name="description" rows="3" placeholder="Contanos qué tenés en mente, restricciones alimentarias, etc."></textarea>
+            </label>
+            <label class="field">
+              <span>Presupuesto estimado</span>
+              <input name="estimated_budget" type="number" min="0" step="100" placeholder="Opcional">
+            </label>
+            <label class="field">
+              <span>Seña ofrecida</span>
+              <input name="deposit" type="number" min="0" step="100" placeholder="Opcional">
+            </label>
+          </div>
+          <button class="button button-dark button-block" type="submit" id="reservationSubmit">Guardar solicitud y abrir WhatsApp <span>↗</span></button>
+          <span class="reservation-status" id="reservationStatus" role="status"></span>
+        </form>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS -->
+    <section class="section-pad" id="preguntas">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> PREGUNTAS FRECUENTES</p>
+          <h2>Antes de <em>pedir.</em></h2>
+        </div>
+        <p class="section-description">Las dudas más comunes sobre pedidos, entregas y pagos. Si te queda algo pendiente, escribinos por WhatsApp.</p>
+      </div>
+      <div class="faq" id="faqList"></div>
+    </section>
+
+    <!-- OPINIONES (solo si hay contenido cargado) -->
+    <section class="reviews-section section-pad" id="opiniones" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> OPINIONES</p>
+          <h2>Lo que dicen <em>nuestros clientes.</em></h2>
+        </div>
+      </div>
+      <div class="review-grid" id="reviewGrid"></div>
+    </section>
+
+    <!-- ENTREGAS Y PAGOS -->
+    <section class="section-pad" id="entregas">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> ENTREGAS Y PAGOS</p>
+          <h2>Todo claro <em>antes de confirmar.</em></h2>
+        </div>
+        <p class="section-description">Las zonas, costos y formas de pago se confirman por WhatsApp. Esta información es configurable desde el panel administrativo.</p>
+      </div>
+      <div class="info-grid">
+        <article class="info-card">
+          <span class="badge badge--olive">Pedidos</span>
+          <h3>Con reserva previa</h3>
+          <p id="ordersInfo">Cada pedido se prepara con anticipación. La ficha de cada producto indica el tiempo de preparación estimado.</p>
+        </article>
+        <article class="info-card">
+          <span class="badge">Entregas</span>
+          <h3>Retiro o envío</h3>
+          <p id="deliveryInfoText">Podés retirar en General Roca 390, Belén, Catamarca, o coordinar un envío según la zona. El costo se confirma al guardar el pedido.</p>
+        </article>
+        <article class="info-card">
+          <span class="badge">Pagos</span>
+          <h3>Formas de pago</h3>
+          <p id="paymentInfoText">Efectivo, transferencia o pago al retirar, según lo acordado por WhatsApp. Los datos bancarios se comparten al confirmar el pedido.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
     <section class="contact" id="contacto">
-      <div class="contact-inner">
+      <div>
         <p class="eyebrow light"><span></span> ESTAMOS EN BELÉN</p>
         <h2>¿Hacemos tu <em>pedido?</em></h2>
-        <p>Reservá tus productos caseros por WhatsApp. Te confirmamos disponibilidad, precio final y horario de retiro.</p>
-
+        <p>Recorré el catálogo o escribinos directamente. Te confirmamos disponibilidad, precio final y horario de entrega.</p>
         <div class="contact-details">
           <div class="detail-card">
             <span class="detail-label">Dirección</span>
-            <p>General Roca 390<br>Belén, Catamarca</p>
+            <p id="contactAddress">General Roca 390<br>Belén, Catamarca</p>
           </div>
           <div class="detail-card">
             <span class="detail-label">Horarios</span>
-            <p>Atención: 9:00 a 13:00<br>y 17:00 a 21:00 hs</p>
+            <p id="contactHours">Atención: 9:00 a 13:00<br>y 17:00 a 21:00 hs</p>
           </div>
           <div class="detail-card">
             <span class="detail-label">Pedidos</span>
-            <p>Todo el día por WhatsApp<br>con reserva previa</p>
+            <p>Por WhatsApp<br>con reserva previa</p>
           </div>
         </div>
-
-        <a class="button button-light" id="mainWhatsapp" href="#" target="_blank" rel="noopener">Reservar por WhatsApp <span>↗</span></a>
+        <a class="button button-light" id="mainWhatsapp" href="#" target="_blank" rel="noopener">Escribir por WhatsApp <span>↗</span></a>
         <small>Pedidos con reserva · Preparación en el momento · Retiro en el local</small>
       </div>
       <div class="contact-decoration" aria-hidden="true">C</div>
@@ -222,22 +331,70 @@
   </main>
 
   <footer class="site-footer">
-    <a class="brand footer-brand" href="#inicio">
-      <span class="brand-mark">C</span>
-      <span class="brand-name">Los Caseros<span>de Belén</span></span>
-    </a>
-    <p>Productos caseros hechos con dedicación en Belén, Catamarca.</p>
+    <div class="footer-top">
+      <div>
+        <a class="brand footer-brand" href="/">
+          <span class="brand-mark">C</span>
+          <span class="brand-name">Los Caseros<span>de Belén</span></span>
+        </a>
+        <p class="footer-copy">Productos caseros hechos con dedicación en Belén, Catamarca. Pedidos con reserva y confirmación por WhatsApp.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Tienda</h4>
+          <a href="#tienda">Catálogo</a>
+          <a href="#como-comprar">Cómo comprar</a>
+          <a href="#reservas">Reservas</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <a id="footerWhatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a id="footerInstagram" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
+          <a id="footerFacebook" href="#" target="_blank" rel="noopener" hidden>Facebook</a>
+          <a id="footerEmail" href="#" hidden>Email</a>
+        </div>
+        <div class="footer-col">
+          <h4>Local</h4>
+          <span id="footerAddress">General Roca 390</span>
+          <span>Belén, Catamarca</span>
+          <span id="footerHours">9 a 13 · 17 a 21 hs</span>
+        </div>
+      </div>
+    </div>
     <div class="footer-bottom">
       <span>© <span id="year"></span> Los Caseros de Belén · General Roca 390, Belén, Catamarca</span>
       <a href="#inicio">Volver arriba ↑</a>
     </div>
   </footer>
 
-  <a class="floating-whatsapp" id="floatingWhatsapp" href="#" target="_blank" rel="noopener" aria-label="Reservar pedido por WhatsApp">
-    <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.39 0 0 5.39 0 12.02c0 2.12.55 4.19 1.6 6.02L0 24l6.12-1.58a11.98 11.98 0 0 0 5.9 1.5h.01c6.62 0 12.01-5.39 12.02-12.02 0-3.21-1.25-6.23-3.53-8.42Zm-8.5 18.43h-.01a9.96 9.96 0 0 1-5.08-1.39l-.36-.21-3.63.94.97-3.54-.24-.37a9.94 9.94 0 0 1-1.53-5.32c0-5.51 4.48-9.99 10-9.99 2.67 0 5.18 1.04 7.07 2.93a9.92 9.92 0 0 1 2.92 7.07c0 5.51-4.48 9.99-9.99 9.99Zm5.48-7.48c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
-    <span>Reservar</span>
+  <a class="floating-whatsapp" id="floatingWhatsapp" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.39 0 0 5.39 0 12.02c0 2.12.55 4.19 1.6 6.02L0 24l6.12-1.58a11.98 11.98 0 0 0 5.9 1.5h.01c6.62 0 12.01-5.39 12.02-12.02 0-3.21-1.25-6.23-3.53-8.42Zm-8.5 18.43h-.01a9.96 9.96 0 0 1-5.08-1.39l-.36-.21-3.63.94.97-3.54-.24-.37a9.94 9.94 0 0 1-1.53-5.32c0-5.51 4.48-9.99 10-9.99 2.67 0 5.18 1.04 7.07 2.93a9.92 9.92 0 0 1 2.92 7.07c0 5.51-4.48 9.99-9.99 9.99Zm5.48-7.48c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+    <span>WhatsApp</span>
   </a>
 
-  <script src="script.js"></script>
+  <!-- Carrito lateral -->
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Carrito de compras">
+    <div class="cart-head">
+      <div>
+        <small>Tu pedido</small>
+        <h2>Carrito</h2>
+      </div>
+      <button class="icon-button" id="cartClose" type="button" aria-label="Cerrar carrito">×</button>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-foot" id="cartFoot"></div>
+  </aside>
+
+  <!-- Modal de producto y checkout se generan desde store.js / checkout.js -->
+
+  <noscript>
+    <div style="padding:16px;background:#f7efdd;color:#7a5f2c;text-align:center;font-size:13px;">
+      Activá JavaScript para usar el carrito y confirmar pedidos por WhatsApp. También podés escribirnos directamente.
+    </div>
+  </noscript>
+
+  <script src="/api/config.js?v=20261203"></script>
+  <script type="module" src="/assets/js/store.js?v=20261203"></script>
 </body>
 </html>

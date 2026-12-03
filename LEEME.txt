@@ -1,42 +1,107 @@
-LOS CASEROS DE BELÉN — Proyecto web
+LOS CASEROS DE BELÉN — Tienda online + panel administrativo
+============================================================
 
-ARCHIVOS
-- index.html: estructura y contenido de la página.
-- style.css: diseño, colores y adaptación a celulares.
-- script.js: enlaces de WhatsApp, reserva por producto y menú móvil.
+QUÉ ES
+Tienda artesanal con catálogo dinámico, carrito, checkout por WhatsApp,
+reservas personalizadas y panel privado para administrar el negocio.
 
-CÓMO ABRIR
-1. Abrí la carpeta los-caseros-de-belen en Visual Studio Code.
-2. Abrí index.html en el navegador (o usá la extensión Live Server).
+Sitio:  https://los-caseros-de-belen.vercel.app
+Panel:  https://los-caseros-de-belen.vercel.app/admin/
 
-DATOS YA CARGADOS
+DATOS DEL NEGOCIO
 - Nombre: Los Caseros de Belén.
 - Dirección: General Roca 390, Belén, Catamarca.
-- WhatsApp: +54 9 3835 40-2279 (el mismo del proyecto Nucis).
-- Atención: de 9:00 a 13:00 y de 17:00 a 21:00 hs.
-- Pedidos: se reciben por WhatsApp durante todo el día y se preparan con reserva previa.
+- WhatsApp: +54 9 3835 40-2279 (5493835402279).
+- Atención: 9:00 a 13:00 y 17:00 a 21:00.
+- Pedidos: por WhatsApp, con reserva previa.
+Se cambian desde Admin → Configuración.
 
-CAMBIAR EL WHATSAPP
-Editá WHATSAPP_NUMBER en script.js. Escribí el número con código de país,
-solo números (por ejemplo: 5493835402279).
+ARCHIVOS PRINCIPALES
+- index.html ............... Tienda pública.
+- admin/index.html ......... Panel privado.
+- 404.html ................. Página de error.
+- assets/css/ .............. Estilos de tienda y panel.
+- assets/js/ ............... Módulos: tienda, admin, carrito, checkout, datos.
+- assets/data/demo.json .... Catálogo de demostración.
+- supabase/schema.sql ...... Tablas, RLS, funciones RPC y Storage.
+- supabase/seed.sql ........ Datos iniciales de ejemplo.
+- api/config.js ............ Entrega la configuración pública al navegador.
+- scripts/dev-server.mjs ... Servidor local con rutas /p y /c.
+- docs/ARQUITECTURA.md ..... Explicación técnica.
+- README.md ................ Guía completa.
 
-PRECIOS
-Los precios del menú son ORIENTATIVOS y están aclarados en la página:
-- Budín casero: $4.500
-- Alfajores de maicena (docena): $6.000
-- Torta casera: $12.000
-- Caja surtida: $9.500
-Para cambiarlos, editá el texto de <span class="price"> y el atributo
-data-price del botón correspondiente en index.html.
+CÓMO ABRIR EN LOCAL
+1. Instalar Node.js 18 o superior.
+2. Abrir una terminal en la carpeta del proyecto.
+3. Ejecutar: npm run dev
+4. Abrir: http://localhost:4173
 
-FOTOGRAFÍAS
-Las imágenes se cargan desde Unsplash y requieren conexión a internet.
-Si querés usar fotos propias, reemplazá las URLs en style.css
-(.hero-image, .photo-budin, .photo-maicena, .photo-torta, .photo-box,
-.quality-image).
+Sin Supabase, la tienda funciona en MODO DEMOSTRACIÓN:
+- Catálogo de ejemplo.
+- Carrito real.
+- Pedidos y reservas guardados solo en el navegador.
+- El panel permite una vista previa de solo lectura.
+No usar el modo demo para vender.
 
-ANTES DE PUBLICAR
-- Confirmá los precios reales y actualizalos en index.html.
-- Confirmá el número de WhatsApp.
-- Reemplazá las fotos de ejemplo por fotos de tus productos.
-- Si el local tiene días de cierre, agregalos en el bloque "Horarios".
+CONECTAR SUPABASE (PRODUCCIÓN)
+1. Crear un proyecto en https://supabase.com.
+2. SQL Editor → New query → ejecutar supabase/schema.sql.
+3. Ejecutar supabase/seed.sql.
+4. Authentication → Users → Add user: crear email y contraseña del administrador.
+5. SQL Editor: select public.promote_to_admin('tu@email.com');
+6. Project Settings → API: copiar Project URL y anon public key.
+7. En Vercel → Project → Settings → Environment Variables:
+   SUPABASE_URL = https://tuproyecto.supabase.co
+   SUPABASE_ANON_KEY = tu-anon-key
+   (Opcional) NEXT_PUBLIC_DEMO_MODE = 1 fuerza modo demo.
+8. Redeploy.
+
+NUNCA subir ni exponer el service_role key.
+
+CÓMO USAR EL PANEL
+1. Entrar a /admin/.
+2. Iniciar sesión con el usuario administrador.
+3. Revisar Productos y Configuración antes de vender:
+   precios, costos, fotos, stock, alias/CBU, envíos, horarios, textos.
+4. Gestionar pedidos, reservas, clientes, promociones y reportes.
+
+CÓMO FUNCIONA UN PEDIDO
+- El cliente arma el carrito y completa el checkout.
+- El pedido se guarda primero en la base.
+- Si el guardado funciona, se abre WhatsApp con el mensaje completo.
+- Si falla, no se abre WhatsApp.
+- El pago queda pendiente y se confirma manualmente desde el panel.
+- No se simulan pagos ni se confirma una transferencia automáticamente.
+
+PUBLICAR CAMBIOS
+- Los cambios en la rama main se publican solos en Vercel.
+- git add .
+- git commit -m "Descripción del cambio"
+- git push origin main
+- Verificar el deployment y probar tienda + panel.
+
+PRECIOS Y DATOS DE EJEMPLO
+Los productos, precios e imágenes del seed son ORIENTATIVOS.
+No se inventaron promociones ni zonas de entrega.
+Completar en el panel:
+- Precios y costos reales.
+- Fotos propias.
+- Alias/CBU y formas de pago.
+- Zonas y costos de envío.
+- Textos, preguntas frecuentes y reseñas.
+
+SEGURIDAD
+- El navegador solo usa la anon key (pública).
+- RLS protege pedidos, clientes, reservas, pagos y gastos.
+- Las escrituras públicas pasan por funciones SQL validadas.
+- promote_to_admin está bloqueada para anon/authenticated.
+- No hay claves privadas en el frontend.
+
+PROBLEMAS FRECUENTES
+- "Modo demostración": faltan SUPABASE_URL / SUPABASE_ANON_KEY o el redeploy.
+- "No se pudo leer la base": faltan schema.sql o seed.sql, o las políticas RLS.
+- El login dice que no es administrador: ejecutar promote_to_admin y volver a entrar.
+- Los cambios del panel no se ven: recargar; el cache de assets usa ?v=fecha.
+- WhatsApp no abre: permitir ventanas emergentes; el pedido igual quedó guardado.
+
+DOCUMENTACIÓN COMPLETA: README.md y docs/ARQUITECTURA.md

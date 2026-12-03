@@ -1,32 +1,229 @@
 # Los Caseros de Belén
 
-Página web para vecinos que buscan productos caseros en Belén, Catamarca.
-Permite reservar pedidos por WhatsApp, muestra la dirección, los horarios y el menú con precios orientativos.
+Tienda online artesanal para **Los Caseros de Belén**. Catálogo dinámico, carrito, pedidos por WhatsApp con reserva previa, reservas personalizadas y panel administrativo privado.
 
-**Web publicada:** https://los-caseros-de-belen.vercel.app
+**Sitio publicado:** https://los-caseros-de-belen.vercel.app
+**Panel administrativo:** https://los-caseros-de-belen.vercel.app/admin/
 
-## Datos del local
+> Los precios y productos cargados son **orientativos**. Revisalos en el panel antes de vender.
 
-- **Dirección:** General Roca 390, Belén, Catamarca
-- **WhatsApp:** +54 9 3835 40-2279
-- **Atención:** de 9:00 a 13:00 y de 17:00 a 21:00 hs
-- **Pedidos:** por WhatsApp, con reserva previa y preparación en el momento
+## Datos del negocio
 
-## Archivos
+| Dato | Valor |
+| --- | --- |
+| Nombre | Los Caseros de Belén |
+| Dirección | General Roca 390, Belén, Catamarca |
+| WhatsApp | +54 9 3835 40-2279 (`5493835402279`) |
+| Atención | 9:00 a 13:00 y 17:00 a 21:00 |
+| Pedidos | Por WhatsApp, con reserva previa y preparación en el momento |
 
-- `index.html`: estructura y contenido de la página.
-- `style.css`: diseño y adaptación a celulares.
-- `script.js`: enlaces de WhatsApp, reserva por producto y menú móvil.
-- `LEEME.txt`: instrucciones detalladas en español.
+Estos datos se configuran desde **Admin → Configuración** y se guardan en la tabla `settings`.
 
-## Desarrollo
+## Funcionalidades
 
-Es un sitio estático: no requiere instalación ni build.
-Abrí `index.html` en el navegador o serví la carpeta con cualquier servidor estático.
+### Tienda
+- Catálogo dinámico por categorías: Budines, Tortas, Alfajores, Productos dulces, Productos salados, Cajas y combos y Promociones.
+- Buscador, orden por precio/nombre y filtros por categoría.
+- Ficha de producto con fotos, descripción, ingredientes, alergenos, tiempo de preparación, tamaños, variedades, stock y disponibilidad.
+- Rutas amigables: `/p/<slug-producto>` y `/c/<slug-categoria>`.
+- Carrito persistente en `localStorage`: cantidades, tamaños, variedades, observaciones, subtotales, total y vaciado.
+- Checkout con retiro o envío, dirección, fecha/horario solicitado, forma de pago, cupón y notas.
+- El pedido se guarda en la base **antes** de abrir WhatsApp. Si el guardado falla, no se abre WhatsApp.
+- Mensaje de WhatsApp con número de pedido, cliente, productos, cantidades, precios, subtotal, envío, total, entrega, dirección, fecha, horario y notas.
+- Reservas personalizadas para tortas/eventos: producto, fecha, cantidad de personas, tamaño, sabor, decoración, descripción, presupuesto y seña.
+- Diseño responsive, animaciones suaves, SEO, Open Graph, favicon y página 404.
 
-Los cambios en la rama `main` se publican automáticamente en Vercel.
+### Panel administrativo
+- Login con Supabase Auth y verificación de rol `admin`.
+- Dashboard con ventas del día/semana/mes, pedidos y reservas pendientes, stock bajo, ticket promedio y ganancia estimada.
+- CRUD de productos y categorías, con carga de fotos a Supabase Storage.
+- Gestión de pedidos: detalle, cambio de estado, confirmación de pago y descuento de stock.
+- Clientes e historial de compras.
+- Reservas: aceptar, rechazar, modificar, seña y notas internas.
+- Promociones y cupones.
+- Zonas de entrega, costos de envío, límite diario de pedidos y horarios.
+- Reportes por período, productos más/menos vendidos, clientes frecuentes, ingresos por producto, gastos, ganancia estimada y exportación CSV.
+- Configuración del negocio, textos del sitio, FAQ, reseñas, pagos y entregas.
 
-## Precios
+## Tecnologías
 
-Los precios del menú son orientativos y están aclarados en la propia página.
-Para actualizarlos, editá los bloques `<span class="price">` y el atributo `data-price` de cada botón en `index.html`.
+- HTML5, CSS3 y JavaScript vanilla modular (sin framework pesado).
+- Supabase: PostgreSQL, Auth, Storage y Row Level Security (RLS).
+- Funciones RPC `create_order()` y `create_reservation()` para escrituras atómicas y validadas.
+- Vercel: hosting estático + función serverless `/api/config.js` + rewrites de rutas.
+- Sin build obligatorio. Los módulos se cargan directamente en el navegador.
+
+## Estructura
+
+```
+los-caseros-de-belen/
+├── index.html                 Tienda pública
+├── admin/index.html           Panel administrativo
+├── 404.html                   Página no encontrada
+├── assets/
+│   ├── css/base.css           Tokens, botones, formularios, modales
+│   ├── css/store.css          Estilos de la tienda
+│   ├── css/admin.css          Estilos del panel
+│   ├── data/demo.json         Catálogo de demostración
+│   └── js/
+│       ├── store.js           Tienda, filtros, rutas, modales, carrito
+│       ├── admin.js           Panel, autenticación, CRUD y reportes
+│       ├── backend.js         Supabase / modo demo
+│       ├── cart.js            Estado del carrito
+│       ├── checkout.js        Checkout y mensaje de WhatsApp
+│       └── utils.js           Dinero, fechas, CSV, toasts, WhatsApp
+├── api/config.js              Entrega URL + anon key al frontend
+├── supabase/schema.sql        Tablas, RLS, RPC y Storage
+├── supabase/seed.sql          Categorías, settings y productos de ejemplo
+├── scripts/dev-server.mjs     Servidor local con rewrites
+├── vercel.json                Rewrites y cache headers
+├── docs/ARQUITECTURA.md       Decisiones técnicas y flujo de pedido
+└── package.json
+```
+
+## Desarrollo local
+
+Requisitos: Node.js 18 o superior.
+
+```bash
+cd los-caseros-de-belen
+npm run dev
+```
+
+Abrí `http://localhost:4173`. También podés servir la carpeta con cualquier servidor estático, pero `npm run dev` reproduce las rutas `/p/:slug` y `/c/:slug`.
+
+### Modo demostración
+
+Si no hay variables de entorno de Supabase, la tienda arranca en **modo demostración**:
+
+- Catálogo de ejemplo desde `assets/data/demo.json`.
+- Carrito real en `localStorage`.
+- Pedidos y reservas se guardan localmente (`lcb_demo_orders` y `lcb_demo_reservations`).
+- Se muestra un aviso visible en la tienda.
+- El panel `/admin/` permite una **vista previa de solo lectura**; los formularios se pueden completar pero no guardan cambios.
+
+El modo demo sirve para probar el flujo, no para vender. Para producción hay que conectar Supabase.
+
+## Configurar Supabase
+
+1. Crear un proyecto en https://supabase.com.
+2. Ir a **SQL Editor → New query**.
+3. Ejecutar completo `supabase/schema.sql`.
+4. Ejecutar completo `supabase/seed.sql`.
+5. Crear el usuario administrador en **Authentication → Users → Add user** (email y contraseña).
+6. En **SQL Editor**, promoverlo a administrador:
+
+```sql
+select public.promote_to_admin('tu@email.com');
+```
+
+7. Copiar de **Project Settings → API**:
+   - `Project URL` → `SUPABASE_URL`
+   - `anon public key` → `SUPABASE_ANON_KEY`
+
+> El `service_role key` **nunca** debe usarse en el frontend ni subirse al repositorio. La función `promote_to_admin()` solo se puede ejecutar desde el SQL Editor o con `service_role`.
+
+El esquema crea el bucket público `product-images` y sus políticas de Storage. No hace falta crearlo a mano.
+
+### Variables de entorno
+
+En Vercel: **Project → Settings → Environment Variables**.
+
+| Variable | Obligatoria | Uso |
+| --- | --- | --- |
+| `SUPABASE_URL` | Sí | URL del proyecto Supabase |
+| `SUPABASE_ANON_KEY` | Sí | Clave pública (anon). Es pública por diseño |
+| `NEXT_PUBLIC_DEMO_MODE` | No | `1` fuerza el modo demostración |
+
+Después de cargarlas, hacer **Redeploy** para que `/api/config.js` las entregue.
+
+Para desarrollo local con Supabase podés exportarlas antes de `npm run dev`:
+
+```bash
+export SUPABASE_URL="https://tuproyecto.supabase.co"
+export SUPABASE_ANON_KEY="tu-anon-key"
+npm run dev
+```
+
+`/api/config.js` detecta las variables del proceso cuando corre como función. En un servidor estático local sin variables cae en modo demo.
+
+## Uso del panel
+
+1. Entrar a `/admin/`.
+2. Iniciar sesión con el usuario creado en Supabase Auth.
+3. Si el usuario no tiene rol `admin`, el panel muestra el acceso denegado. Ejecutar `promote_to_admin()` y volver a iniciar sesión.
+4. Revisar primero **Productos** y **Configuración**:
+   - Precios y costos reales.
+   - Fotos propias.
+   - Stock y disponibilidad.
+   - Alias/CBU, formas de pago, zonas y costos de envío.
+   - Textos, FAQ y reseñas.
+
+## Flujo de un pedido
+
+1. El cliente arma el carrito en el navegador.
+2. Completa el checkout.
+3. El frontend llama a `create_order()`.
+4. PostgreSQL valida productos, precios, stock, cupón, zona y límite diario; guarda pedido, ítems, pago pendiente y movimientos de stock en una transacción.
+5. Solo si el guardado fue exitoso se abre `wa.me` con el mensaje.
+6. El pedido queda en **Admin → Pedidos** como `pendiente`.
+
+El pago **no se confirma automáticamente**. La confirmación es manual desde el panel, para transferencias, efectivo o pago al retirar. La estructura `payments` queda preparada para una pasarela futura, pero no simula pagos.
+
+## Despliegue en Vercel
+
+El repositorio está conectado a Vercel y publica automáticamente la rama `main`.
+
+```bash
+git add .
+git commit -m "Tienda online con Supabase y panel administrativo"
+git push origin main
+```
+
+Luego:
+
+1. Verificar el deployment en Vercel.
+2. Confirmar las variables de entorno.
+3. Abrir el sitio público y `/admin/`.
+4. Probar un pedido real y una reserva, y verificar que aparezcan en el panel.
+
+`vercel.json` incluye:
+
+- Rewrites de `/p/:slug` y `/c/:slug` hacia `index.html`.
+- Cache para `/assets/*`.
+- Cache corta para `/api/config.js`.
+
+## Pruebas realizadas
+
+- Compilación de todos los módulos JS con esbuild, sin errores.
+- Navegación de la tienda, catálogo, filtros, buscador y rutas de producto/categoría.
+- Carrito con cantidad, tamaño, variedad y observaciones.
+- Checkout: pedido guardado antes de WhatsApp, mensaje con número, ítems, totales, entrega, dirección y notas.
+- Reserva personalizada guardada y mensaje de WhatsApp con número `RES-`.
+- Página 404, menú móvil y layout responsive.
+- Panel: pantalla de configuración, vista previa demo, dashboard, ocho secciones, formularios y bloqueo de escritura en demo.
+- Cero errores de consola en los flujos probados.
+
+Pendiente de probar contra la nube hasta conectar un proyecto Supabase real: login, persistencia de pedidos/reservas, RLS, Storage y reportes con datos reales.
+
+## Seguridad
+
+- El frontend solo usa la **anon key**.
+- RLS: catálogo público; pedidos, clientes, reservas, pagos y gastos solo para administradores.
+- Las escrituras públicas pasan por funciones RPC con validaciones en SQL.
+- `promote_to_admin()` está revocado para `public`, `anon` y `authenticated`.
+- No hay confirmación simulada de pagos.
+- No subir `.env`, claves privadas ni `service_role key`.
+
+## Limitaciones y datos a completar
+
+- Los productos, precios e imágenes del seed son de ejemplo.
+- No se crearon promociones ni zonas de entrega inventadas.
+- Alias/CBU, redes, email y textos están vacíos hasta completarlos en el panel.
+- El envío de WhatsApp depende del navegador del cliente; el pedido queda guardado igual.
+- La pasarela de pago online no está activa.
+
+## Documentación adicional
+
+- `docs/ARQUITECTURA.md`: análisis, decisiones, capas y flujo crítico.
+- `LEEME.txt`: guía rápida en texto plano.

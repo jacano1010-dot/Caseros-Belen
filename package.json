@@ -1,0 +1,14 @@
+{
+  "name": "los-caseros-de-belen",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Tienda online artesanal de Los Caseros de Belén",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "start": "node scripts/dev-server.mjs",
+    "preview": "python3 -m http.server 4173"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

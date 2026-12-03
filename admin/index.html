@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel administrativo | Los Caseros de Belén</title>
+  <meta name="theme-color" content="#262119">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23262119'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23d2bd98'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/base.css?v=20261203">
+  <link rel="stylesheet" href="/assets/css/admin.css?v=20261203">
+</head>
+<body class="admin-body">
+  <div class="admin-boot" id="adminBoot">
+    <div class="spinner" aria-hidden="true"></div>
+    <span>Cargando panel administrativo…</span>
+  </div>
+
+  <!-- LOGIN -->
+  <section class="admin-auth" id="adminLogin" hidden>
+    <div class="auth-visual">
+      <a class="brand" href="/">
+        <span class="brand-mark">C</span>
+        <span class="brand-name">Los Caseros<span>de Belén</span></span>
+      </a>
+      <div class="auth-quote">
+        <h2>El oficio de lo<br><em>bien hecho.</em></h2>
+        <p>Panel privado para gestionar productos, pedidos, reservas, clientes y reportes de la tienda.</p>
+      </div>
+      <p class="auth-foot">Acceso exclusivo para administradores autorizados.</p>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-card">
+        <p class="eyebrow"><span></span> PANEL PRIVADO</p>
+        <h1>Ingresá a tu panel</h1>
+        <p>Usá el email y la contraseña del usuario administrador creado en Supabase Auth.</p>
+        <form id="loginForm" novalidate>
+          <label class="field">
+            <span>Email</span>
+            <input name="email" type="email" required autocomplete="username" placeholder="admin@tunegocio.com">
+          </label>
+          <label class="field">
+            <span>Contraseña</span>
+            <input name="password" type="password" required autocomplete="current-password" placeholder="••••••••">
+          </label>
+          <button class="button button-dark button-block" type="submit" id="loginSubmit">Ingresar</button>
+          <span class="auth-status" id="loginStatus" role="status"></span>
+        </form>
+        <div class="auth-hint">
+          El primer administrador se habilita desde Supabase → SQL Editor con
+          <code>select public.promote_to_admin('tu@email.com');</code>
+          después de crear el usuario en Authentication.
+        </div>
+        <a class="auth-back" href="/">← Volver a la tienda</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETUP / DEMO -->
+  <section class="admin-auth" id="adminSetup" hidden>
+    <div class="auth-visual">
+      <a class="brand" href="/">
+        <span class="brand-mark">C</span>
+        <span class="brand-name">Los Caseros<span>de Belén</span></span>
+      </a>
+      <div class="auth-quote">
+        <h2>Tu panel, listo<br><em>para conectar.</em></h2>
+        <p>La tienda ya funciona. Para activar el panel real y guardar pedidos en la nube, conectá el proyecto de Supabase.</p>
+      </div>
+      <p class="auth-foot">Los datos reales nunca se guardan en el navegador.</p>
+    </div>
+    <div class="auth-panel">
+      <div class="setup-card">
+        <p class="eyebrow"><span></span> CONFIGURACIÓN PENDIENTE</p>
+        <h1>Conectá Supabase</h1>
+        <p>El panel administrativo necesita una base de datos real. Mientras no esté configurada, podés ver una vista previa con el catálogo de demostración.</p>
+        <ol class="setup-steps">
+          <li><span>1</span><div>Creá un proyecto en Supabase y ejecutá <code>supabase/schema.sql</code> y <code>supabase/seed.sql</code> en el SQL Editor.</div></li>
+          <li><span>2</span><div>Creá un usuario en Authentication y promovelo con <code>select public.promote_to_admin('tu@email.com');</code></div></li>
+          <li><span>3</span><div>En Vercel → Settings → Environment Variables, cargá <code>SUPABASE_URL</code> y <code>SUPABASE_ANON_KEY</code>. Volvé a desplegar.</div></li>
+        </ol>
+        <div class="setup-actions">
+          <button class="button button-dark" type="button" id="retryConfigBtn">Ya configuré Supabase</button>
+          <button class="button button-light" type="button" id="demoPreviewBtn">Ver vista previa demo</button>
+          <a class="button button-ghost" href="/">Ir a la tienda</a>
+        </div>
+        <div class="auth-hint" style="margin-top:22px;">
+          La vista previa usa datos de ejemplo y permite recorrer el panel sin guardar cambios reales.
+          Es solo para revisar el diseño; no reemplaza la configuración de Supabase.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <div class="admin-shell" id="adminApp" hidden>
+    <aside class="admin-sidebar">
+      <a class="brand sidebar-brand" href="/">
+        <span class="brand-mark">C</span>
+        <span class="brand-name">Los Caseros<span>de Belén</span></span>
+      </a>
+      <p class="sidebar-label">Gestión</p>
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Secciones del panel">
+        <button type="button" data-section="dashboard" class="is-active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Inicio
+        </button>
+        <button type="button" data-section="products">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/></svg>
+          Productos
+        </button>
+        <button type="button" data-section="orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6V3Z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg>
+          Pedidos <span class="nav-count" id="countOrders" hidden>0</span>
+        </button>
+        <button type="button" data-section="customers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3 2.4-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 15.2c2.6-.3 4.5 1.4 4.5 4.3"/></svg>
+          Clientes
+        </button>
+        <button type="button" data-section="reservations">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+          Reservas <span class="nav-count" id="countReservations" hidden>0</span>
+        </button>
+        <button type="button" data-section="promotions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 12 12 20 4 12V4h8l8 8Z"/><circle cx="8.5" cy="8.5" r="1.2"/></svg>
+          Promociones
+        </button>
+        <button type="button" data-section="delivery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg>
+          Entregas
+        </button>
+        <button type="button" data-section="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          Reportes
+        </button>
+        <button type="button" data-section="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.5-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.5 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.5 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.5-2-1.5c.1-.4.1-.8.1-1.2Z"/></svg>
+          Configuración
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="sidebar-user">
+          <strong id="adminEmail">—</strong>
+          <span>Administrador</span>
+        </div>
+        <button class="button button-light" type="button" id="logoutBtn">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <div class="demo-ribbon" id="demoRibbon" hidden>
+        <strong>Vista previa demo:</strong> los cambios no se guardan. Conectá Supabase para administrar datos reales.
+      </div>
+      <header class="admin-topbar">
+        <div>
+          <h1 id="sectionTitle">Inicio</h1>
+          <p id="sectionSubtitle">Resumen del negocio</p>
+        </div>
+        <div class="topbar-actions">
+          <a class="button button-ghost" href="/" target="_blank" rel="noopener">Ver tienda <span>↗</span></a>
+          <button class="button button-dark" type="button" id="refreshBtn">Actualizar</button>
+        </div>
+      </header>
+      <main class="admin-view" id="adminView" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <div id="modalHost"></div>
+
+  <script src="/api/config.js?v=20261203"></script>
+  <script type="module" src="/assets/js/admin.js?v=20261203"></script>
+</body>
+</html>
