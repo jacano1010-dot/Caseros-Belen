@@ -7,6 +7,166 @@ Tienda online artesanal para **Los Caseros de Belén**. Catálogo dinámico, car
 
 > Los precios y productos cargados son **orientativos**. Revisalos en el panel antes de vender.
 
+---
+
+## Informe final del proyecto
+
+**Sitio web:** https://los-caseros-de-belen.vercel.app/
+**Estado del despliegue:** Publicado en Vercel (READY).
+**Commit:** `00d55a1`
+**Fecha:** 4 de diciembre de 2026.
+
+### 1. Estado general del proyecto
+
+Se completó una importante actualización de Los Caseros de Belén, transformando la página de presentación original en una plataforma de comercio electrónico artesanal.
+
+El proyecto incorpora una tienda pública, catálogo dinámico, carrito de compras, pedidos por WhatsApp, reservas personalizadas y un panel administrativo.
+
+Se conservaron las funcionalidades existentes y se realizaron mejoras de diseño, navegación, adaptación a dispositivos móviles y organización interna.
+
+### 2. Funcionalidades desarrolladas
+
+**Tienda pública**
+- Catálogo de productos.
+- Búsqueda y filtros.
+- Categorías.
+- Ordenamiento de productos.
+- Fichas individuales.
+- Variantes, tamaños y observaciones.
+- Estados vacíos diferenciados.
+
+**Carrito de compras**
+- Agregar y eliminar productos.
+- Modificar cantidades.
+- Calcular subtotales y totales.
+- Aplicar promociones y cupones.
+- Agregar observaciones.
+- Seleccionar modalidad de entrega.
+
+**Pedidos por WhatsApp**
+- Generación de números de pedido.
+- Registro del pedido antes de abrir WhatsApp.
+- Resumen con productos, cantidades y precios.
+- Datos del cliente.
+- Información de entrega y observaciones.
+
+**Reservas personalizadas**
+- Solicitudes para tortas y eventos.
+- Registro de información del cliente.
+- Fecha y detalles del pedido.
+- Generación de identificadores de reserva.
+- Gestión administrativa.
+
+**Panel administrativo**
+- Dashboard.
+- Gestión de productos.
+- Categorías.
+- Pedidos.
+- Clientes.
+- Reservas.
+- Promociones.
+- Entregas.
+- Reportes y configuración.
+
+**Control comercial**
+- Precios y costos.
+- Stock.
+- Movimientos de inventario.
+- Alertas de stock bajo.
+- Estados de pedidos.
+- Seguimiento de reservas.
+- Estadísticas comerciales.
+- Productos más y menos vendidos.
+- Clientes frecuentes.
+- Gastos y ganancias estimadas.
+- Exportación de información en CSV.
+
+### 3. Mejoras técnicas realizadas
+
+- Actualización de la identidad visual.
+- Corrección de la paleta de colores.
+- Mejoras en el menú móvil.
+- Correcciones del diseño responsive.
+- Solución de desbordamientos horizontales.
+- Corrección de elementos ocultos.
+- Mejoras en el checkout.
+- Actualización de versiones de archivos CSS y JavaScript.
+- Ajustes de favicon y color del navegador.
+- Revisión de botones, enlaces y formularios.
+- Preparación de la estructura de seguridad.
+
+### 4. Seguridad y base de datos
+
+Se preparó la estructura para trabajar con Supabase y PostgreSQL.
+
+Se contemplan:
+- Autenticación de administradores.
+- Políticas RLS.
+- Protección de datos.
+- Permisos administrativos.
+- Operaciones RPC.
+- Gestión de fotografías.
+- Control de inventario.
+- Registro persistente de pedidos y reservas.
+
+### 5. Estado actual y limitaciones
+
+El proyecto está publicado en Vercel y funciona en modo demo.
+
+Las funcionalidades fueron probadas en el entorno local y en producción bajo esa modalidad.
+
+Sin embargo, todavía no se encuentra conectado a una base de datos real de Supabase.
+
+Por lo tanto, quedan pendientes:
+- Crear el proyecto de Supabase.
+- Ejecutar el esquema SQL.
+- Cargar los datos iniciales.
+- Crear el usuario administrador.
+- Configurar los permisos.
+- Conectar las variables de entorno en Vercel.
+- Realizar un nuevo despliegue.
+- Probar las operaciones contra la base de datos real.
+
+Hasta completar estos pasos no se debe considerar habilitada la administración persistente en la nube.
+
+### 6. Próxima etapa de implementación
+
+La siguiente etapa consiste en conectar Supabase y completar la configuración comercial.
+
+Será necesario configurar:
+- Usuario y contraseña administrativa.
+- Productos reales.
+- Precios actualizados.
+- Fotografías.
+- Stock inicial.
+- Alias y CBU.
+- Métodos de pago.
+- Zonas y costos de envío.
+- Horarios de atención.
+- Promociones vigentes.
+- Número de WhatsApp comercial.
+
+También se deberá comprobar que los pedidos y reservas permanezcan guardados después de cerrar y volver a abrir la página.
+
+### 7. Conclusión
+
+Los Caseros de Belén cuenta con una plataforma de comercio electrónico desarrollada y publicada, con las principales funcionalidades comerciales y administrativas preparadas.
+
+La estructura del proyecto está encaminada para convertirse en una herramienta integral de gestión y venta de productos artesanales.
+
+**Estado final:**
+- Diseño y tienda pública: desarrollados.
+- Carrito y checkout: implementados.
+- Pedidos y reservas: implementados en modo demo.
+- Panel administrativo: desarrollado en modo demo.
+- Estadísticas y reportes: implementados en la estructura del proyecto.
+- Base de datos real: pendiente de conexión.
+- Operación comercial real: pendiente de configuración y validación final.
+
+El objetivo de la próxima etapa es pasar del modo demo a un sistema conectado a una base de datos real, seguro y preparado para administrar las ventas de Los Caseros de Belén.
+
+---
+
 ## Datos del negocio
 
 | Dato | Valor |
