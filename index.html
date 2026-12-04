@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Los Caseros de Belén | Productos caseros y pedidos online</title>
   <meta name="description" content="Budines, tortas, alfajores y productos caseros en Belén, Catamarca. Armá tu pedido online, guardalo y confirmalo por WhatsApp. Retiro en el local y envíos a coordinar.">
-  <meta name="theme-color" content="#2d2821">
+  <meta name="theme-color" content="#3b1c2a">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://los-caseros-de-belen.vercel.app/">
 
@@ -19,12 +19,12 @@
   <meta property="og:locale" content="es_AR">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%232d2821'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23d2bd98'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%233b1c2a'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23f2ddd6'%3EC%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/base.css?v=20261203">
-  <link rel="stylesheet" href="/assets/css/store.css?v=20261203">
+  <link rel="stylesheet" href="/assets/css/base.css?v=20261204">
+  <link rel="stylesheet" href="/assets/css/store.css?v=20261204">
 </head>
 <body>
   <div class="announcement" id="announcement">PRODUCTOS CASEROS EN BELÉN · PEDIDOS CON RESERVA POR WHATSAPP</div>
@@ -128,8 +128,12 @@
       </div>
 
       <div class="empty-state" id="shopEmpty" hidden>
-        <h3>No encontramos productos</h3>
-        <p>Probá con otra búsqueda o categoría. También podés escribirnos por WhatsApp para consultar por un pedido especial.</p>
+        <h3 id="shopEmptyTitle">No encontramos productos</h3>
+        <p id="shopEmptyText">Probá con otra búsqueda o categoría. También podés escribirnos por WhatsApp para consultar por un pedido especial.</p>
+        <div class="empty-state__actions">
+          <button class="button button-dark" type="button" id="shopEmptyReset" hidden>Ver todo el catálogo</button>
+          <a class="button button-ghost" id="shopEmptyWhatsapp" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </div>
       </div>
 
       <p class="catalog-note">¿Querés otro producto casero o una cantidad especial? <a class="whatsapp-inline" id="customOrderLink" href="#" target="_blank" rel="noopener">Escribinos por WhatsApp.</a></p>
@@ -394,7 +398,7 @@
     </div>
   </noscript>
 
-  <script src="/api/config.js?v=20261203"></script>
-  <script type="module" src="/assets/js/store.js?v=20261203"></script>
+  <script src="/api/config.js?v=20261204"></script>
+  <script type="module" src="/assets/js/store.js?v=20261204"></script>
 </body>
 </html>

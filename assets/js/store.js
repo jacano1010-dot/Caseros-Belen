@@ -37,6 +37,7 @@ let activeCategory = "all";
 let searchTerm = "";
 let sortMode = "featured";
 let productModal = null;
+let loadError = false;
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -252,6 +253,59 @@ function productCard(product) {
     </article>`;
 }
 
+function renderEmptyState() {
+  const title = $("#shopEmptyTitle");
+  const text = $("#shopEmptyText");
+  const reset = $("#shopEmptyReset");
+  const whatsapp = $("#shopEmptyWhatsapp");
+  if (!title || !text || !reset) return;
+
+  if (whatsapp) {
+    whatsapp.href = waLink(
+      setting("whatsapp_number", "5493835402279"),
+      "Hola, quiero consultar por un pedido especial."
+    );
+  }
+
+  const category = activeCategory !== "all" ? categoryName(activeCategory) : "";
+  const term = searchTerm.trim();
+
+  if (loadError) {
+    title.textContent = "No pudimos cargar el catálogo";
+    text.textContent =
+      "Revisá la conexión o la configuración de Supabase. Mientras tanto, escribinos por WhatsApp y te ayudamos a armar el pedido.";
+    reset.hidden = false;
+    reset.textContent = "Reintentar";
+    reset.dataset.mode = "retry";
+    return;
+  }
+
+  if (term) {
+    title.textContent = `Sin resultados para “${term}”`;
+    text.textContent =
+      "Probá con otra palabra o mirá todas las categorías. También podés escribirnos y lo preparamos a pedido.";
+    reset.hidden = false;
+    reset.textContent = "Limpiar búsqueda";
+    reset.dataset.mode = "search";
+    return;
+  }
+
+  if (activeCategory !== "all") {
+    title.textContent = `Todavía no hay productos en ${category}`;
+    text.textContent =
+      "Estamos actualizando esta categoría. Podés ver el resto del catálogo o consultarnos por WhatsApp para un pedido especial.";
+    reset.hidden = false;
+    reset.textContent = "Ver todo el catálogo";
+    reset.dataset.mode = "category";
+    return;
+  }
+
+  title.textContent = "Estamos preparando el catálogo";
+  text.textContent =
+    "Muy pronto vas a poder pedir online. Mientras tanto, escribinos por WhatsApp y coordinamos tu pedido.";
+  reset.hidden = true;
+}
+
 function renderProducts() {
   const grid = $("#productGrid");
   if (!grid) return;
@@ -261,7 +315,8 @@ function renderProducts() {
   if (!list.length) {
     grid.innerHTML = "";
     grid.hidden = true;
-    empty.hidden = false;
+    if (empty) empty.hidden = false;
+    renderEmptyState();
     return;
   }
 
@@ -850,6 +905,21 @@ function bindEvents() {
     renderProducts();
   });
 
+  $("#shopEmptyReset")?.addEventListener("click", (event) => {
+    const mode = event.currentTarget.dataset.mode;
+    if (mode === "retry") {
+      location.reload();
+      return;
+    }
+    searchTerm = "";
+    activeCategory = "all";
+    const search = $("#productSearch");
+    if (search) search.value = "";
+    renderCategories();
+    renderProducts();
+    document.getElementById("tienda")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
   $("#productGrid")?.addEventListener("click", (event) => {
     const addButton = event.target.closest("[data-add-product]");
     if (addButton && !addButton.disabled) {
@@ -911,7 +981,7 @@ function bindEvents() {
 
   // Cierra el menú móvil al cambiar de tamaño.
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 760) {
+    if (window.innerWidth > 900) {
       nav?.classList.remove("is-open");
       toggle?.setAttribute("aria-expanded", "false");
     }
@@ -926,6 +996,7 @@ async function main() {
     await initBackend();
   } catch (error) {
     console.error(error);
+    loadError = true;
     toast("No se pudo cargar el catálogo. Revisá la configuración de Supabase.", "error");
   }
 

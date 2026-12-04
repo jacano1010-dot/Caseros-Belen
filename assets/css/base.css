@@ -4,40 +4,45 @@
    ========================================================================== */
 
 :root {
-  --ink: #2d2821;
-  --ink-soft: #3c352c;
-  --brown: #5a4632;
-  --muted: #7f7669;
-  --muted-soft: #9b9183;
-  --cream: #f7f3ea;
-  --cream-deep: #efe7d8;
-  --paper: #fcfaf5;
-  --sand: #ebe2d2;
-  --sand-deep: #e0d4bf;
-  --olive: #687455;
-  --olive-dark: #556144;
-  --gold: #9b805b;
-  --gold-soft: #c2ab85;
-  --line: #e5ddd0;
-  --line-strong: #d6c9b6;
+  /* Paleta oficial Los Caseros de Belén */
+  --ink: #3b1c2a;          /* texto y encabezados */
+  --ink-soft: #4c2435;
+  --brown: #652f3f;
+  --muted: #7c5f6a;
+  --muted-soft: #9a7f88;
+  --cream: #f7eeec;        /* fondo alternativo cálido */
+  --cream-deep: #f2ddd6;   /* tarjetas y detalles suaves */
+  --paper: #faf5f4;        /* fondo principal */
+  --sand: #f2ddd6;
+  --sand-deep: #e7c9c1;
+  --olive: #c85a48;        /* acento principal */
+  --olive-dark: #a8463a;
+  --gold: #c85a48;         /* acento principal */
+  --gold-soft: #e0a296;
+  --line: #eed7d1;
+  --line-strong: #dcbdb5;
   --white: #ffffff;
-  --danger: #a84a3c;
-  --danger-soft: #f6e5e1;
-  --success: #4f6b45;
-  --success-soft: #e8efe3;
-  --warning: #8a6a2f;
-  --warning-soft: #f7efdd;
+  --danger: #b23a3a;
+  --danger-soft: #f8e3e0;
+  --success: #3f6b4f;
+  --success-soft: #e4efe7;
+  --warning: #8a5a2f;
+  --warning-soft: #f7ead9;
+  --accent-hover: #b1493a;
   --serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --sans: "DM Sans", "Segoe UI", Arial, sans-serif;
   --radius-sm: 4px;
   --radius: 10px;
   --radius-lg: 18px;
-  --shadow-sm: 0 4px 16px rgba(45, 40, 33, 0.06);
-  --shadow: 0 18px 45px rgba(45, 40, 33, 0.1);
-  --shadow-lg: 0 30px 80px rgba(45, 40, 33, 0.18);
+  --shadow-sm: 0 4px 16px rgba(59, 28, 42, 0.06);
+  --shadow: 0 18px 45px rgba(59, 28, 42, 0.1);
+  --shadow-lg: 0 30px 80px rgba(59, 28, 42, 0.18);
   --header-h: 82px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* El atributo hidden siempre debe ocultar, incluso si el componente define display. */
+[hidden] { display: none !important; }
 
 *,
 *::before,
@@ -107,7 +112,7 @@ h1 em, h2 em { color: var(--gold); font-style: italic; }
   align-items: center;
   gap: 10px;
   margin-bottom: 0;
-  color: #8c7a5d;
+  color: #a05f55;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -116,11 +121,11 @@ h1 em, h2 em { color: var(--gold); font-style: italic; }
 .eyebrow > span {
   width: 26px;
   height: 1px;
-  background: #a38b68;
+  background: #c58a80;
   flex-shrink: 0;
 }
-.eyebrow.light { color: #cfc2a9; }
-.eyebrow.light > span { background: #b7a380; }
+.eyebrow.light { color: #f0c9c1; }
+.eyebrow.light > span { background: #e0a296; }
 
 /* --------------------------------------------------------------------------
    Botones
@@ -144,18 +149,18 @@ h1 em, h2 em { color: var(--gold); font-style: italic; }
   cursor: pointer;
   transition: transform 0.25s var(--ease), background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
-.button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(45, 40, 33, 0.16); }
+.button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(59, 28, 42, 0.18); }
 .button:active { transform: translateY(0); }
-.button-dark { --button-bg: var(--ink); --button-fg: var(--white); }
-.button-dark:hover { --button-bg: #1f1b16; }
+.button-dark { --button-bg: var(--olive); --button-fg: var(--white); }
+.button-dark:hover { --button-bg: var(--accent-hover); }
 .button-olive { --button-bg: var(--olive); --button-fg: var(--white); }
-.button-olive:hover { --button-bg: var(--olive-dark); }
-.button-light { --button-bg: #f5efe4; --button-fg: var(--ink); border-color: var(--line-strong); }
-.button-light:hover { --button-bg: #fffaf0; }
+.button-olive:hover { --button-bg: var(--accent-hover); }
+.button-light { --button-bg: #f7e9e6; --button-fg: var(--ink); border-color: var(--line-strong); }
+.button-light:hover { --button-bg: #fdf5f3; }
 .button-ghost { --button-bg: transparent; --button-fg: var(--ink); border-color: var(--line-strong); }
 .button-ghost:hover { --button-bg: var(--cream); }
 .button-danger { --button-bg: var(--danger); --button-fg: var(--white); }
-.button-danger:hover { --button-bg: #8e3b2f; }
+.button-danger:hover { --button-bg: #9c2f2f; }
 .button-block { width: 100%; }
 .button-sm { min-height: 38px; padding: 0 14px; font-size: 11px; }
 .button[aria-busy="true"] { pointer-events: none; opacity: 0.75; }
@@ -206,7 +211,7 @@ h1 em, h2 em { color: var(--gold); font-style: italic; }
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #7b6d5a;
+  color: #7c5f6a;
 }
 .field input,
 .field select,
@@ -231,10 +236,10 @@ h1 em, h2 em { color: var(--gold); font-style: italic; }
 .input:focus {
   outline: none;
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(155, 128, 91, 0.16);
+  box-shadow: 0 0 0 3px rgba(200, 90, 72, 0.16);
 }
 .field input::placeholder,
-.field textarea::placeholder { color: #b1a898; }
+.field textarea::placeholder { color: #b39aa1; }
 .field--full { grid-column: 1 / -1; }
 .field-hint { font-size: 11px; font-weight: 400; color: var(--muted); text-transform: none; letter-spacing: 0; }
 
@@ -273,7 +278,7 @@ h1 em, h2 em { color: var(--gold); font-style: italic; }
   cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
-.radio-card:has(input:checked) { border-color: var(--olive); background: #f3f5ee; }
+.radio-card:has(input:checked) { border-color: var(--olive); background: #fcf0ee; }
 .radio-card input { margin-top: 3px; accent-color: var(--olive); }
 .radio-card b { display: block; font-size: 13px; color: var(--ink); }
 .radio-card small { display: block; font-size: 11px; color: var(--muted); }
@@ -298,8 +303,8 @@ h1 em, h2 em { color: var(--gold); font-style: italic; }
 .badge--success { background: var(--success-soft); color: var(--success); }
 .badge--warning { background: var(--warning-soft); color: var(--warning); }
 .badge--danger { background: var(--danger-soft); color: var(--danger); }
-.badge--muted { background: #f0ece4; color: var(--muted); }
-.badge--olive { background: #e8ecdf; color: var(--olive-dark); }
+.badge--muted { background: #f3e8e5; color: var(--muted); }
+.badge--olive { background: #f7e0dc; color: var(--olive-dark); }
 
 /* --------------------------------------------------------------------------
    Modal genérico
@@ -318,7 +323,7 @@ h1 em, h2 em { color: var(--gold); font-style: italic; }
 .modal__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(30, 25, 19, 0.62);
+  background: rgba(43, 18, 32, 0.62);
   backdrop-filter: blur(4px);
 }
 .modal__panel {
@@ -374,7 +379,7 @@ h1 em, h2 em { color: var(--gold); font-style: italic; }
   border-left: 4px solid var(--olive);
   border-radius: var(--radius-sm);
   background: var(--ink);
-  color: #f6f1e7;
+  color: #f8eceb;
   font-size: 13px;
   line-height: 1.5;
   box-shadow: var(--shadow);
@@ -416,11 +421,19 @@ h1 em, h2 em { color: var(--gold); font-style: italic; }
   background: var(--cream);
 }
 .empty-state h3 { margin-bottom: 8px; color: var(--brown); }
-.empty-state p { max-width: 420px; margin: 0 auto; font-size: 13px; }
+.empty-state p { max-width: 420px; margin: 0 auto; font-size: 13px; line-height: 1.8; }
+.empty-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+.empty-state__actions .button { min-height: 42px; }
 
 .skeleton {
   border-radius: var(--radius);
-  background: linear-gradient(100deg, #efe8dc 20%, #f7f1e7 40%, #efe8dc 60%);
+  background: linear-gradient(100deg, #f0e0dc 20%, #faf1ef 40%, #f0e0dc 60%);
   background-size: 200% 100%;
   animation: skeleton 1.4s linear infinite;
 }
@@ -445,9 +458,9 @@ h1 em, h2 em { color: var(--gold); font-style: italic; }
 /* --------------------------------------------------------------------------
    Scrollbar
    -------------------------------------------------------------------------- */
-* { scrollbar-width: thin; scrollbar-color: #cbbda8 transparent; }
+* { scrollbar-width: thin; scrollbar-color: #d8b7b0 transparent; }
 *::-webkit-scrollbar { width: 9px; height: 9px; }
-*::-webkit-scrollbar-thumb { background: #cbbda8; border-radius: 999px; }
+*::-webkit-scrollbar-thumb { background: #d8b7b0; border-radius: 999px; }
 *::-webkit-scrollbar-track { background: transparent; }
 
 /* --------------------------------------------------------------------------

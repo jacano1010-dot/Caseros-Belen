@@ -167,7 +167,7 @@ export function openCheckout({ onOrderCreated } = {}) {
   function currentShipping() {
     if (form.elements.delivery_type.value !== "envio") return 0;
     const option = zoneSelect.selectedOptions[0];
-    return option ? Number(option.dataset.cost) || 0 : defaultShipping;
+    return option && option.value ? Number(option.dataset.cost) || 0 : defaultShipping;
   }
 
   function updateTotals() {
